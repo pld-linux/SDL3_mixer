@@ -2,13 +2,13 @@ Summary:	Simple DirectMedia Layer - Sample Mixer Library
 Summary(pl.UTF-8):	Simple DirectMedia Layer - biblioteka miksująca próbki dźwiękowe
 Summary(pt_BR.UTF-8):	SDL3 - Biblioteca para mixagem
 Name:		SDL3_mixer
-Version:	3.2.4
-Release:	2
+Version:	3.2.6
+Release:	1
 License:	Zlib-like
 Group:		Libraries
 #Source0Download: https://github.com/libsdl-org/SDL_mixer/releases
 Source0:	https://github.com/libsdl-org/SDL_mixer/releases/download/release-%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	cab3946e5347f832f5ec9d1053812470
+# Source0-md5:	9e48a1c7fa63451f2ddf852272f48b62
 URL:		https://github.com/libsdl-org/SDL_mixer
 BuildRequires:	SDL3-devel >= 3.4.0
 BuildRequires:	cmake >= 3.16
@@ -24,25 +24,25 @@ BuildRequires:	opusfile-devel >= 0.2
 BuildRequires:	pkgconfig >= 1:0.9.0
 BuildRequires:	rpmbuild(macros) >= 1.527
 BuildRequires:	wavpack-devel >= 4.0
-Requires:	SDL3 >= 3.4.0
-Suggests:	libxmp >= 4.2
-Suggests:	opusfile >= 0.2
+Requires:	SDL3%{?_isa} >= 3.4.0
+Suggests:	libxmp%{?_isa} >= 4.2
+Suggests:	opusfile%{?_isa} >= 0.2
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
 Due to popular demand, here is a simple multi-channel audio mixer. It
 supports 4 channels of 16 bit stereo audio, plus a single channel of
-music, mixed by the popular MikMod MOD, Timidity MIDI and MPG123 MP3
+music, mixed by the popular MOD XMP, MIDI Timidity and MP3 MPG123
 libraries.
 
 %description -l pl.UTF-8
 SDL3_mixer to prosty wielokanałowy mikser audio. Obsługuje 4 kanały
 16-bitowego dźwięku stereo plus jeden kanał dla muzyki miksowanej
-przez popularne biblioteki MikMod MOD, Timitity MIDI i MPG123 MP3.
+przez popularne biblioteki MOD XMP, MIDI Timidity i MP3 MPG123.
 
 %description -l pt_BR.UTF-8
 Biblioteca que suporta 4 canais de áudio estéreo 16 bit, mais um canal
-de música, mixado pelo populares bibliotecas MOD MikMod, MIDI timidity
+de música, mixado pelo populares bibliotecas MOD XMP, MIDI timidity
 e MPG123 MP3.
 
 %package devel
@@ -50,8 +50,8 @@ Summary:	Header files and more to develop SDL_mixer applications
 Summary(pl.UTF-8):	Pliki nagłówkowe do rozwoju aplikacji używających biblioteki SDL_mixer
 Summary(pt_BR.UTF-8):	Bibliotecas e arquivos de inclusão para desenvolvimento de aplicações SDL
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	SDL3-devel >= 3.4.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	SDL3-devel%{?_isa} >= 3.4.0
 
 %description devel
 Header files and more to develop SDL3_mixer applications.
